@@ -1,0 +1,14 @@
+
+<full-backup-content>
+
+    <!-- Excluir información de autenticación -->
+    <exclude
+        domain="sharedpref"
+        path="TechStoreSesion.xml" />
+
+    <!-- Excluir usuarios, pedidos y datos personales -->
+    <exclude
+        domain="database"
+        path="TechStore.db" />
+
+</full-backup-content>

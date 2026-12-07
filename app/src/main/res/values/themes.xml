@@ -1,0 +1,16 @@
+<resources>
+    <style name="Base.Theme.TechStore" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">#D4A853</item>
+        <item name="colorOnPrimary">#171717</item>
+        <item name="colorSecondary">#BFA16A</item>
+        <item name="colorOnSecondary">#171717</item>
+        <item name="colorTertiary">#D4A853</item>
+        <item name="android:colorAccent">#D4A853</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">#111111</item>
+        <item name="android:navigationBarColor">#111111</item>
+        <item name="android:windowBackground">#171717</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="Theme.TechStore" parent="Base.Theme.TechStore" />
+</resources>

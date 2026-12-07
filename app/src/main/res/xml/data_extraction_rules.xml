@@ -1,0 +1,35 @@
+
+
+<data-extraction-rules>
+
+    <!-- Copias de seguridad en la nube -->
+    <cloud-backup>
+
+        <!-- Excluir sesión del usuario -->
+        <exclude
+            domain="sharedpref"
+            path="TechStoreSesion.xml" />
+
+        <!-- Excluir base de datos de usuarios y pedidos -->
+        <exclude
+            domain="database"
+            path="TechStore.db" />
+
+    </cloud-backup>
+
+    <!-- Transferencia entre dispositivos -->
+    <device-transfer>
+
+        <!-- No transferir sesiones autenticadas -->
+        <exclude
+            domain="sharedpref"
+            path="TechStoreSesion.xml" />
+
+        <!-- No transferir la base de datos local -->
+        <exclude
+            domain="database"
+            path="TechStore.db" />
+
+    </device-transfer>
+
+</data-extraction-rules>

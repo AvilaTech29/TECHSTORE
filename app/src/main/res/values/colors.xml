@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#171717</color>
+    <color name="white">#F5F5F5</color>
+    <color name="graphite_background">#171717</color>
+    <color name="graphite_surface">#262626</color>
+    <color name="graphite_surface_alt">#303030</color>
+    <color name="luxury_gold">#D4A853</color>
+    <color name="champagne_gold">#BFA16A</color>
+    <color name="luxury_text">#F5F5F5</color>
+    <color name="luxury_muted">#B8B8B8</color>
+    <color name="luxury_border">#424242</color>
+    <color name="luxury_success">#4ADE80</color>
+    <color name="luxury_warning">#FBBF24</color>
+    <color name="luxury_danger">#EF4444</color>
+</resources>
