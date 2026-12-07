@@ -57,6 +57,11 @@
             android:name=".AdminUsuariosActivity"
             android:exported="false" />
 
+        <!-- Simulador WAP del taller aplicado -->
+        <activity
+            android:name=".WapSimulatorActivity"
+            android:exported="true" />
+
     </application>
 
 </manifest>

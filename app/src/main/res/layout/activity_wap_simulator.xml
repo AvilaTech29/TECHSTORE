@@ -1,0 +1,101 @@
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#111216"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="24dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TECHSTORE"
+            android:textColor="#D6B56D"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="8dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Modo Bajo Ancho de Banda (Simulador WAP)"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#202127"
+            android:padding="22dp"
+            android:layout_marginBottom="20dp">
+
+            <TextView
+                android:id="@+id/txtCardTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Catálogo"
+                android:textColor="#D6B56D"
+                android:textSize="23sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="18dp" />
+
+            <TextView
+                android:id="@+id/txtCardBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Contenido de la tarjeta WML"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:lineSpacingExtra="8dp" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/txtCardCounter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Tarjeta 1 de 3"
+            android:textColor="#AAAAAA"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="20dp" />
+
+        <Button
+            android:id="@+id/btnNextCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SIGUIENTE"
+            android:textColor="#111216"
+            android:textStyle="bold"
+            android:backgroundTint="#D6B56D"
+            android:padding="14dp" />
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Vista XHTML-MP"
+            android:textColor="#D6B56D"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:layout_marginTop="28dp"
+            android:layout_marginBottom="12dp" />
+
+        <WebView
+            android:id="@+id/webViewXhtml"
+            android:layout_width="match_parent"
+            android:layout_height="350dp"
+            android:background="#FFFFFF" />
+
+    </LinearLayout>
+
+</ScrollView>

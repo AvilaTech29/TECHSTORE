@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wml>
+
+    <card id="card1" title="Catalogo">
+        <p>Bienvenido a TECHSTORE.</p>
+        <p>Productos tecnologicos disponibles:</p>
+        <p>1. Portatil HP</p>
+        <p>2. Mouse Gamer</p>
+        <p>3. Memoria USB 128GB</p>
+
+        <do type="accept" label="Continuar">
+            <go href="#card2"/>
+        </do>
+    </card>
+
+    <card id="card2" title="Producto">
+        <p>Producto seleccionado:</p>
+        <p>Mouse Gamer</p>
+        <p>Precio: $89.900 COP</p>
+        <p>Consulta los detalles antes de continuar.</p>
+
+        <do type="accept" label="Continuar">
+            <go href="#card3"/>
+        </do>
+    </card>
+
+    <card id="card3" title="Resumen">
+        <p>Resumen de compra TECHSTORE.</p>
+        <p>Producto: Mouse Gamer</p>
+        <p>Total: $89.900 COP</p>
+        <p>Gracias por tu compra.</p>
+
+    </card>
+
+</wml>
