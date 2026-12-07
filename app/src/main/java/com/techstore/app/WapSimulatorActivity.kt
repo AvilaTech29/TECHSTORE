@@ -135,7 +135,15 @@ class WapSimulatorActivity : AppCompatActivity() {
                 it.readBytes().size
             }
 
-            Log.i("TALLER_WAP", "Tamaño XHTML: $bytesXhtml bytes")
+            Log.i(
+                "TALLER_WAP",
+                "Tamaño XHTML: $bytesXhtml bytes"
+            )
+
+            Log.i(
+                "TALLER_WAP",
+                "Cargando archivo XHTML original"
+            )
 
             webViewXhtml.loadUrl(
                 "file:///android_asset/flujo_xhtml.xhtml"
