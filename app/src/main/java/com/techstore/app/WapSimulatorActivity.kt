@@ -9,6 +9,7 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import org.xmlpull.v1.XmlPullParserException
 
 class WapSimulatorActivity : AppCompatActivity() {
 
@@ -34,6 +35,7 @@ class WapSimulatorActivity : AppCompatActivity() {
         configurarWebView()
         cargarWml()
         cargarXhtml()
+        probarErrorWml()
 
         btnNextCard.setOnClickListener {
             avanzarTarjeta()
@@ -52,6 +54,8 @@ class WapSimulatorActivity : AppCompatActivity() {
                 ).show()
                 return
             }
+
+            currentIndex = 0
 
             Log.i("TALLER_WAP", "Total de tarjetas: ${cards.size}")
 
@@ -84,6 +88,7 @@ class WapSimulatorActivity : AppCompatActivity() {
         txtCardCounter.text = "Tarjeta ${currentIndex + 1} de ${cards.size}"
 
         btnNextCard.isEnabled = card.nextCardId != null
+
         btnNextCard.text = if (card.nextCardId != null) {
             "SIGUIENTE"
         } else {
@@ -97,9 +102,7 @@ class WapSimulatorActivity : AppCompatActivity() {
         val currentCard = cards[currentIndex]
         val nextId = currentCard.nextCardId
 
-        if (nextId == null) {
-            return
-        }
+        if (nextId == null) return
 
         val nextIndex = cards.indexOfFirst {
             it.id == nextId
@@ -140,6 +143,30 @@ class WapSimulatorActivity : AppCompatActivity() {
 
         } catch (e: Exception) {
             Log.e("TALLER_WAP", "Error al cargar XHTML", e)
+        }
+    }
+
+    private fun probarErrorWml() {
+        try {
+            WmlParser(this).parse("flujo_wap_error.wml")
+
+            Log.w(
+                "TALLER_WAP",
+                "No se detectó el error del archivo de prueba"
+            )
+
+        } catch (e: XmlPullParserException) {
+            Log.e(
+                "TALLER_WAP",
+                "Error de sintaxis XML detectado correctamente: ${e.message}"
+            )
+
+        } catch (e: Exception) {
+            Log.e(
+                "TALLER_WAP",
+                "Error al probar el archivo WML: ${e.message}",
+                e
+            )
         }
     }
 }
