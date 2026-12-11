@@ -62,6 +62,12 @@
             android:name=".WapSimulatorActivity"
             android:exported="true" />
 
+        <!-- Módulo Web 2.0 -->
+        <activity
+            android:name=".Web2Activity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

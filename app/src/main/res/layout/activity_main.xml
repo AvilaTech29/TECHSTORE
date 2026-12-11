@@ -169,6 +169,19 @@
             android:textSize="14sp"
             android:visibility="gone" />
 
+        <!-- ACCESO AL MÓDULO WEB 2.0 -->
+        <Button
+            android:id="@+id/botonModuloWeb"
+            android:layout_width="match_parent"
+            android:layout_height="57dp"
+            android:layout_marginTop="24dp"
+            android:text="EXPLORAR TECHSTORE WEB 2.0"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="#E5C47A"
+            android:backgroundTint="#303640"
+            android:elevation="3dp" />
+
         <!-- CARRITO -->
         <Button
             android:id="@+id/botonCarrito"

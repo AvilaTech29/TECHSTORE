@@ -96,6 +96,11 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        // ABRIR EL MODULO WEB 2.0
+        findViewById<Button>(R.id.botonModuloWeb).setOnClickListener {
+            startActivity(Intent(this, Web2Activity::class.java))
+        }
+
         val botonCarrito = findViewById<Button>(R.id.botonCarrito)
         viewModel.carrito.observe(this) { productos ->
             val unidades = productos.sumOf { it.cantidad }

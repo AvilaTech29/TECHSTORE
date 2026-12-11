@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101216">
+    <title>TECHSTORE | Catálogo Web 2.0</title>
+    <link rel="stylesheet" href="estilos_movil.css">
+</head>
+
+<body>
+
+<header class="encabezado">
+    <div class="logo">TS</div>
+    <div>
+        <h1>TECHSTORE</h1>
+        <p>Tu tecnología, a un clic</p>
+    </div>
+</header>
+
+<main class="contenedor">
+
+    <section class="presentacion">
+        <h2>Explora nuestros productos</h2>
+        <p>Encuentra tecnología para tu día a día.</p>
+    </section>
+
+    <section class="busqueda">
+        <input
+                type="search"
+                id="buscador"
+                placeholder="Buscar productos..."
+                aria-label="Buscar productos">
+    </section>
+
+    <section class="filtros">
+        <button class="filtro activo" data-categoria="todos">Todos</button>
+        <button class="filtro" data-categoria="celulares">Celulares</button>
+        <button class="filtro" data-categoria="computadores">Computadores</button>
+        <button class="filtro" data-categoria="accesorios">Accesorios</button>
+    </section>
+
+    <section class="catalogo" id="catalogo">
+
+        <article class="producto" data-categoria="celulares">
+            <div class="producto-icono">📱</div>
+            <h3>Samsung Galaxy A55</h3>
+            <p>Celular con pantalla AMOLED y cámara de alta resolución.</p>
+            <strong>$1.499.000 COP</strong>
+            <div class="acciones">
+                <button class="favorito" aria-label="Agregar a favoritos">♡ Favorito</button>
+                <button class="seleccionar" data-producto="Samsung Galaxy A55">Ver producto</button>
+            </div>
+        </article>
+
+        <article class="producto" data-categoria="celulares">
+            <div class="producto-icono">📱</div>
+            <h3>Xiaomi Redmi Note 13</h3>
+            <p>Equipo con buen rendimiento y batería de larga duración.</p>
+            <strong>$899.000 COP</strong>
+            <div class="acciones">
+                <button class="favorito" aria-label="Agregar a favoritos">♡ Favorito</button>
+                <button class="seleccionar" data-producto="Xiaomi Redmi Note 13">Ver producto</button>
+            </div>
+        </article>
+
+        <article class="producto" data-categoria="computadores">
+            <div class="producto-icono">💻</div>
+            <h3>Portátil Lenovo IdeaPad</h3>
+            <p>Computador portátil para estudio y trabajo.</p>
+            <strong>$2.499.000 COP</strong>
+            <div class="acciones">
+                <button class="favorito" aria-label="Agregar a favoritos">♡ Favorito</button>
+                <button class="seleccionar" data-producto="Portátil Lenovo IdeaPad">Ver producto</button>
+            </div>
+        </article>
+
+        <article class="producto" data-categoria="accesorios">
+            <div class="producto-icono">🎧</div>
+            <h3>Audífonos Bluetooth</h3>
+            <p>Sonido inalámbrico y diseño cómodo.</p>
+            <strong>$159.000 COP</strong>
+            <div class="acciones">
+                <button class="favorito" aria-label="Agregar a favoritos">♡ Favorito</button>
+                <button class="seleccionar" data-producto="Audífonos Bluetooth">Ver producto</button>
+            </div>
+        </article>
+
+        <article class="producto" data-categoria="accesorios">
+            <div class="producto-icono">⌚</div>
+            <h3>Smartwatch Deportivo</h3>
+            <p>Reloj inteligente para actividad física y notificaciones.</p>
+            <strong>$229.000 COP</strong>
+            <div class="acciones">
+                <button class="favorito" aria-label="Agregar a favoritos">♡ Favorito</button>
+                <button class="seleccionar" data-producto="Smartwatch Deportivo">Ver producto</button>
+            </div>
+        </article>
+
+    </section>
+
+    <p id="sinResultados" class="sin-resultados" hidden>
+        No se encontraron productos.
+    </p>
+
+    <section class="favoritos-seccion">
+        <h2>Mis favoritos</h2>
+        <p id="contadorFavoritos">0 productos guardados</p>
+        <ul id="listaFavoritos" class="favoritos-lista"></ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>TECHSTORE WEB 2.0</p>
+    <p>Catálogo tecnológico</p>
+</footer>
+
+<script>
+    const buscador = document.getElementById("buscador");
+    const productos = document.querySelectorAll(".producto");
+    const filtros = document.querySelectorAll(".filtro");
+    const sinResultados = document.getElementById("sinResultados");
+    const contadorFavoritos = document.getElementById("contadorFavoritos");
+    const listaFavoritos = document.getElementById("listaFavoritos");
+
+    let categoriaActual = "todos";
+
+    // Recuperar favoritos almacenados.
+    let favoritos = [];
+
+    try {
+        const guardados = JSON.parse(
+            localStorage.getItem("techstore_favoritos")
+        );
+
+        if (Array.isArray(guardados)) {
+            favoritos = guardados.filter(item => typeof item === "string");
+        }
+    } catch (error) {
+        console.error("No fue posible recuperar los favoritos:", error);
+    }
+
+    // Actualizar contador y lista de favoritos.
+    function actualizarFavoritos() {
+
+        contadorFavoritos.textContent =
+            favoritos.length +
+            (favoritos.length === 1
+                ? " producto guardado"
+                : " productos guardados");
+
+        listaFavoritos.replaceChildren();
+
+        favoritos.forEach(nombre => {
+            const elemento = document.createElement("li");
+            elemento.textContent = nombre;
+            listaFavoritos.appendChild(elemento);
+        });
+
+        localStorage.setItem(
+            "techstore_favoritos",
+            JSON.stringify(favoritos)
+        );
+    }
+
+    // Restaurar el estado de los botones.
+    productos.forEach(producto => {
+
+        const nombre = producto.querySelector("h3").textContent;
+        const boton = producto.querySelector(".favorito");
+
+        if (favoritos.includes(nombre)) {
+            boton.classList.add("guardado");
+            boton.textContent = "♥ Guardado";
+            boton.setAttribute("aria-pressed", "true");
+        } else {
+            boton.setAttribute("aria-pressed", "false");
+        }
+    });
+
+    actualizarFavoritos();
+
+    // Búsqueda y filtrado sin recargar la página.
+    function filtrarProductos() {
+
+        const texto = buscador.value.toLowerCase().trim();
+        let encontrados = 0;
+
+        productos.forEach(producto => {
+
+            const nombre = producto.querySelector("h3")
+                .textContent.toLowerCase();
+
+            const descripcion = producto.querySelector("p")
+                .textContent.toLowerCase();
+
+            const categoria = producto.dataset.categoria;
+
+            const coincideTexto =
+                nombre.includes(texto) ||
+                descripcion.includes(texto);
+
+            const coincideCategoria =
+                categoriaActual === "todos" ||
+                categoria === categoriaActual;
+
+            const visible = coincideTexto && coincideCategoria;
+
+            producto.style.display = visible ? "block" : "none";
+
+            if (visible) {
+                encontrados++;
+            }
+        });
+
+        sinResultados.hidden = encontrados > 0;
+    }
+
+    buscador.addEventListener("input", filtrarProductos);
+
+    // Filtros por categoría.
+    filtros.forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            filtros.forEach(filtro => {
+                filtro.classList.remove("activo");
+            });
+
+            boton.classList.add("activo");
+            categoriaActual = boton.dataset.categoria;
+
+            filtrarProductos();
+        });
+    });
+
+    // Agregar o quitar favoritos.
+    productos.forEach(producto => {
+
+        const boton = producto.querySelector(".favorito");
+        const nombre = producto.querySelector("h3").textContent;
+
+        boton.addEventListener("click", () => {
+
+            if (favoritos.includes(nombre)) {
+
+                favoritos = favoritos.filter(item => item !== nombre);
+
+                boton.classList.remove("guardado");
+                boton.textContent = "♡ Favorito";
+                boton.setAttribute("aria-pressed", "false");
+
+            } else {
+
+                favoritos.push(nombre);
+
+                boton.classList.add("guardado");
+                boton.textContent = "♥ Guardado";
+                boton.setAttribute("aria-pressed", "true");
+            }
+
+            actualizarFavoritos();
+        });
+    });
+
+    // Comunicación JavaScript con Kotlin.
+    document.querySelectorAll(".seleccionar").forEach(boton => {
+
+        boton.addEventListener("click", () => {
+
+            const nombreProducto = boton.dataset.producto;
+
+            if (window.AndroidBridge &&
+                typeof AndroidBridge.seleccionarProducto === "function") {
+
+                AndroidBridge.seleccionarProducto(nombreProducto);
+
+            } else {
+                console.error("El puente AndroidBridge no está disponible.");
+            }
+        });
+    });
+
+</script>
+
+</body>
+</html>
