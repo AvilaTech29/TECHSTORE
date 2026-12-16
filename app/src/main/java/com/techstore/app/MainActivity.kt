@@ -101,6 +101,11 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, Web2Activity::class.java))
         }
 
+        // ABRIR EL MODULO DE MANIPULACION DE DATOS JSON/XML
+        findViewById<Button>(R.id.botonModuloDatos).setOnClickListener {
+            startActivity(Intent(this, DatosActivity::class.java))
+        }
+
         val botonCarrito = findViewById<Button>(R.id.botonCarrito)
         viewModel.carrito.observe(this) { productos ->
             val unidades = productos.sumOf { it.cantidad }

@@ -1,0 +1,14 @@
+flowchart TB
+    APP[Aplicación Android TECHSTORE]
+    HTTPS[API HTTPS / Cloud Run]
+    AUTH[Identidad y autorización]
+    SQL[(Cloud SQL)]
+    STORAGE[(Cloud Storage privado)]
+    SECRET[Secret Manager]
+    MON[Cloud Logging + Monitoring]
+    APP -->|HTTPS| HTTPS
+    HTTPS --> AUTH
+    HTTPS --> SQL
+    HTTPS --> STORAGE
+    HTTPS --> SECRET
+    HTTPS --> MON

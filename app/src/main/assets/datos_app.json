@@ -1,0 +1,24 @@
+
+[
+  {
+    "id": 1,
+    "nombre": "Audífonos inalámbricos",
+    "categoria": "Periféricos",
+    "precio": 129900,
+    "descripcion": "Audífonos ideales para escuchar música y realizar llamadas."
+  },
+  {
+    "id": 2,
+    "nombre": "Teclado mecánico RGB",
+    "categoria": "Periféricos",
+    "precio": 189900,
+    "descripcion": "Teclado mecánico con iluminación RGB para videojuegos y trabajo."
+  },
+  {
+    "id": 3,
+    "nombre": "Mouse gamer RGB",
+    "categoria": "Periféricos",
+    "precio": 89900,
+    "descripcion": "Mouse gamer diseñado para mejorar la precisión y comodidad."
+  }
+]

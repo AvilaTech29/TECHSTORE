@@ -68,6 +68,12 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
 
+        <!-- Módulo de lectura y manipulación de datos JSON/XML -->
+        <activity
+            android:name=".DatosActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
     </application>
 
 </manifest>

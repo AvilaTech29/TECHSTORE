@@ -1,0 +1,25 @@
+
+
+<productos>
+    <producto>
+        <id>1</id>
+        <nombre>Audífonos inalámbricos</nombre>
+        <categoria>Periféricos</categoria>
+        <precio>129900</precio>
+        <descripcion>Audífonos ideales para escuchar música y realizar llamadas.</descripcion>
+    </producto>
+    <producto>
+        <id>2</id>
+        <nombre>Teclado mecánico RGB</nombre>
+        <categoria>Periféricos</categoria>
+        <precio>189900</precio>
+        <descripcion>Teclado mecánico con iluminación RGB para videojuegos y trabajo.</descripcion>
+    </producto>
+    <producto>
+        <id>3</id>
+        <nombre>Mouse gamer RGB</nombre>
+        <categoria>Periféricos</categoria>
+        <precio>89900</precio>
+        <descripcion>Mouse gamer diseñado para mejorar la precisión y comodidad.</descripcion>
+    </producto>
+</productos>

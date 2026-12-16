@@ -1,0 +1,17 @@
+flowchart TB
+    UI[Activities + XML layouts]
+    VM[ViewModels / LiveData]
+    DAO[RegistroDao]
+    DBH[DatabaseHelper]
+    MODEL[Modelos de dominio]
+    JSON[datos_app.json]
+    XML[datos_app.xml]
+    SQLITE[(SQLite local)]
+    UI --> VM
+    UI --> DAO
+    UI --> DBH
+    VM --> DBH
+    DAO --> JSON
+    DAO --> XML
+    DAO --> MODEL
+    DBH --> SQLITE
