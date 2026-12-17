@@ -6,6 +6,7 @@ import android.util.Log
 import android.util.Xml
 import org.json.JSONArray
 import org.xmlpull.v1.XmlPullParser
+import java.io.ByteArrayInputStream
 
 class RegistroDao(context: Context) {
 
@@ -15,14 +16,16 @@ class RegistroDao(context: Context) {
         private const val TAG = "RegistroDao"
     }
 
-    // Cargar productos desde el archivo JSON
+    // Cargar productos desde JSON y medir tamaño y tiempo
     fun cargarDesdeJson(): List<RegistroDominio> {
-        return try {
-            val contenido = appContext.assets
-                .open("datos_app.json")
-                .bufferedReader(Charsets.UTF_8)
-                .use { it.readText() }
+        val tiempoInicio = System.nanoTime()
 
+        return try {
+            val bytes = appContext.assets
+                .open("datos_app.json")
+                .use { it.readBytes() }
+
+            val contenido = String(bytes, Charsets.UTF_8)
             val arreglo = JSONArray(contenido)
             val productos = mutableListOf<RegistroDominio>()
 
@@ -40,7 +43,14 @@ class RegistroDao(context: Context) {
                 )
             }
 
+            val tiempoFinal = System.nanoTime()
+            val tiempoMs = (tiempoFinal - tiempoInicio) / 1_000_000.0
+
+            Log.d(TAG, "Formato: JSON")
+            Log.d(TAG, "Tamaño del archivo: ${bytes.size} bytes")
+            Log.d(TAG, "Tiempo de lectura y procesamiento: $tiempoMs ms")
             Log.d(TAG, "Productos cargados desde JSON: ${productos.size}")
+
             productos
 
         } catch (e: Exception) {
@@ -49,14 +59,19 @@ class RegistroDao(context: Context) {
         }
     }
 
-    // Cargar productos desde el archivo XML
+    // Cargar productos desde XML y medir tamaño y tiempo
     fun cargarDesdeXml(): List<RegistroDominio> {
+        val tiempoInicio = System.nanoTime()
+
         return try {
+            val bytes = appContext.assets
+                .open("datos_app.xml")
+                .use { it.readBytes() }
+
             val parser = Xml.newPullParser()
             val productos = mutableListOf<RegistroDominio>()
 
-            appContext.assets.open("datos_app.xml").use { input ->
-
+            ByteArrayInputStream(bytes).use { input ->
                 parser.setInput(input, "UTF-8")
 
                 var id = 0
@@ -93,7 +108,8 @@ class RegistroDao(context: Context) {
                         }
                     }
 
-                    if (evento == XmlPullParser.END_TAG &&
+                    if (
+                        evento == XmlPullParser.END_TAG &&
                         parser.name == "producto"
                     ) {
                         if (id > 0 && nombre.isNotBlank()) {
@@ -119,7 +135,14 @@ class RegistroDao(context: Context) {
                 }
             }
 
+            val tiempoFinal = System.nanoTime()
+            val tiempoMs = (tiempoFinal - tiempoInicio) / 1_000_000.0
+
+            Log.d(TAG, "Formato: XML")
+            Log.d(TAG, "Tamaño del archivo: ${bytes.size} bytes")
+            Log.d(TAG, "Tiempo de lectura y procesamiento: $tiempoMs ms")
             Log.d(TAG, "Productos cargados desde XML: ${productos.size}")
+
             productos
 
         } catch (e: Exception) {
@@ -149,7 +172,8 @@ class RegistroDao(context: Context) {
         categoria: String
     ): List<RegistroDominio> {
 
-        if (categoria.isBlank() ||
+        if (
+            categoria.isBlank() ||
             categoria.equals("Todas", ignoreCase = true)
         ) {
             return productos

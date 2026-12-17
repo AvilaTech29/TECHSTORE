@@ -1,0 +1,19 @@
+
+<?xml version="1.0" encoding="UTF-8"?>
+<soap:Envelope
+    xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+    xmlns:tec="http://techstore.com/servicios">
+
+    <soap:Header>
+        <tec:SessionHeader>
+            <tec:sessionId>TECHSTORE-SESSION-001</tec:sessionId>
+        </tec:SessionHeader>
+    </soap:Header>
+
+    <soap:Body>
+        <tec:consultarProductos>
+            <tec:categoria>Perifericos</tec:categoria>
+        </tec:consultarProductos>
+    </soap:Body>
+
+</soap:Envelope>

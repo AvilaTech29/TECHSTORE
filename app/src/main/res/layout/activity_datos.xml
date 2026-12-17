@@ -1,8 +1,8 @@
-<?xml version="1.0" encoding="utf-8"?>
+
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#101216"
+    android:background="#111216"
     android:fillViewport="true">
 
     <LinearLayout
@@ -12,106 +12,108 @@
         android:padding="20dp">
 
         <TextView
-            android:id="@+id/tituloDatos"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="MANIPULACIÓN DE DATOS"
-            android:textColor="#D4A853"
+            android:textColor="#E4B84F"
             android:textSize="22sp"
-            android:textStyle="bold" />
+            android:textStyle="bold"
+            android:gravity="center"
+            android:padding="12dp" />
 
         <TextView
-            android:id="@+id/textoEstadoDatos"
+            android:id="@+id/textoEstado"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Selecciona una fuente de datos"
-            android:textColor="#A5A9B1"
-            android:textSize="13sp" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="22dp"
-            android:text="Fuente de información"
-            android:textColor="#E5C47A"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spinnerFuenteDatos"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="6dp"
-            android:backgroundTint="#D4A853" />
-
-        <EditText
-            android:id="@+id/campoBuscarDatos"
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="16dp"
-            android:background="#252A32"
-            android:hint="Buscar por nombre..."
-            android:inputType="text"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
+            android:text="Selecciona un formato para cargar los productos."
             android:textColor="#FFFFFF"
-            android:textColorHint="#9298A3" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Filtrar por categoría"
-            android:textColor="#E5C47A"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spinnerCategoriaDatos"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="6dp"
-            android:backgroundTint="#D4A853" />
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Ordenar resultados"
-            android:textColor="#E5C47A"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spinnerOrdenDatos"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="6dp"
-            android:backgroundTint="#D4A853" />
-
-        <TextView
-            android:id="@+id/textoConteoDatos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="0 productos"
-            android:textColor="#D4A853"
-            android:textStyle="bold" />
-
-        <LinearLayout
-            android:id="@+id/contenedorDatos"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="vertical" />
+            android:textSize="14sp"
+            android:padding="12dp" />
 
         <Button
-            android:id="@+id/botonVolverDatos"
+            android:id="@+id/botonJson"
             android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:layout_marginTop="24dp"
-            android:backgroundTint="#D4A853"
-            android:text="VOLVER A TECHSTORE"
-            android:textColor="#17191D"
-            android:textStyle="bold" />
+            android:layout_height="wrap_content"
+            android:text="CARGAR DATOS JSON"
+            android:textColor="#111216"
+            android:backgroundTint="#E4B84F" />
+
+        <Button
+            android:id="@+id/botonXml"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CARGAR DATOS XML"
+            android:textColor="#111216"
+            android:backgroundTint="#E4B84F" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Buscar producto"
+            android:textColor="#E4B84F"
+            android:textStyle="bold"
+            android:paddingTop="15dp" />
+
+        <EditText
+            android:id="@+id/buscadorDatos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Escribe el nombre del producto"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#AAAAAA"
+            android:backgroundTint="#E4B84F"
+            android:inputType="text"
+            android:padding="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Filtrar por categoría"
+            android:textColor="#E4B84F"
+            android:textStyle="bold"
+            android:paddingTop="12dp" />
+
+        <Spinner
+            android:id="@+id/spinnerCategoria"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#E4B84F" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Ordenar por precio"
+            android:textColor="#E4B84F"
+            android:textStyle="bold"
+            android:paddingTop="12dp" />
+
+        <Spinner
+            android:id="@+id/spinnerOrden"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="#E4B84F" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="RESULTADOS"
+            android:textColor="#E4B84F"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:paddingTop="20dp"
+            android:paddingBottom="10dp" />
+
+        <TextView
+            android:id="@+id/textoResultados"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Selecciona JSON o XML para cargar los productos."
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:lineSpacingExtra="5dp"
+            android:padding="12dp"
+            android:background="#202127" />
 
     </LinearLayout>
+
 </ScrollView>

@@ -1,193 +1,242 @@
+
 package com.techstore.app
 
-import android.graphics.Color
-import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
-import android.view.Gravity
-import android.view.ViewGroup
+import android.view.View
 import android.widget.ArrayAdapter
+import android.widget.Button
 import android.widget.EditText
-import android.widget.LinearLayout
 import android.widget.Spinner
 import android.widget.TextView
-import android.widget.Button
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
 
-/**
- * Pantalla demostrativa de lectura, búsqueda, filtrado y ordenamiento
- * sobre los archivos locales datos_app.json y datos_app.xml.
- */
 class DatosActivity : AppCompatActivity() {
 
     private lateinit var dao: RegistroDao
-    private lateinit var fuente: Spinner
-    private lateinit var categoria: Spinner
-    private lateinit var orden: Spinner
-    private lateinit var buscador: EditText
-    private lateinit var contenedor: LinearLayout
-    private lateinit var estado: TextView
-    private lateinit var conteo: TextView
 
-    private var productosFuente: List<RegistroDominio> = emptyList()
+    private lateinit var botonJson: Button
+    private lateinit var botonXml: Button
+    private lateinit var buscador: EditText
+    private lateinit var spinnerCategoria: Spinner
+    private lateinit var spinnerOrden: Spinner
+    private lateinit var textoResultados: TextView
+    private lateinit var textoEstado: TextView
+
+    private var productosOriginales = emptyList<RegistroDominio>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_datos)
 
         dao = RegistroDao(applicationContext)
-        fuente = findViewById(R.id.spinnerFuenteDatos)
-        categoria = findViewById(R.id.spinnerCategoriaDatos)
-        orden = findViewById(R.id.spinnerOrdenDatos)
-        buscador = findViewById(R.id.campoBuscarDatos)
-        contenedor = findViewById(R.id.contenedorDatos)
-        estado = findViewById(R.id.textoEstadoDatos)
-        conteo = findViewById(R.id.textoConteoDatos)
 
-        configurarSpinner(fuente, listOf("JSON", "XML"))
-        configurarSpinner(categoria, listOf("Todas", "Periféricos"))
-        configurarSpinner(
-            orden,
-            listOf("Sin ordenar", "Precio: menor a mayor", "Precio: mayor a menor")
-        )
+        botonJson = findViewById(R.id.botonJson)
+        botonXml = findViewById(R.id.botonXml)
+        buscador = findViewById(R.id.buscadorDatos)
+        spinnerCategoria = findViewById(R.id.spinnerCategoria)
+        spinnerOrden = findViewById(R.id.spinnerOrden)
+        textoResultados = findViewById(R.id.textoResultados)
+        textoEstado = findViewById(R.id.textoEstado)
 
-        fuente.onItemSelectedListener = listener { cargarFuenteSeleccionada() }
-        categoria.onItemSelectedListener = listener { actualizarResultados() }
-        orden.onItemSelectedListener = listener { actualizarResultados() }
+        configurarControles()
+
+        botonJson.setOnClickListener {
+            productosOriginales = dao.cargarDesdeJson()
+            mostrarCarga("JSON")
+        }
+
+        botonXml.setOnClickListener {
+            productosOriginales = dao.cargarDesdeXml()
+            mostrarCarga("XML")
+        }
 
         buscador.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) = Unit
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            override fun beforeTextChanged(
+                s: CharSequence?, start: Int, count: Int, after: Int
+            ) {}
+
+            override fun onTextChanged(
+                s: CharSequence?, start: Int, before: Int, count: Int
+            ) {
                 actualizarResultados()
             }
-            override fun afterTextChanged(s: Editable?) = Unit
+
+            override fun afterTextChanged(s: Editable?) {}
         })
 
-        findViewById<Button>(R.id.botonVolverDatos).setOnClickListener { finish() }
+        spinnerCategoria.onItemSelectedListener =
+            object : android.widget.AdapterView.OnItemSelectedListener {
 
-        cargarFuenteSeleccionada()
+                override fun onItemSelected(
+                    parent: android.widget.AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    actualizarResultados()
+                }
+
+                override fun onNothingSelected(
+                    parent: android.widget.AdapterView<*>?
+                ) {}
+            }
+
+        spinnerOrden.onItemSelectedListener =
+            object : android.widget.AdapterView.OnItemSelectedListener {
+
+                override fun onItemSelected(
+                    parent: android.widget.AdapterView<*>?,
+                    view: View?,
+                    position: Int,
+                    id: Long
+                ) {
+                    actualizarResultados()
+                }
+
+                override fun onNothingSelected(
+                    parent: android.widget.AdapterView<*>?
+                ) {}
+            }
     }
 
-    private fun configurarSpinner(spinner: Spinner, opciones: List<String>) {
-        val adapter = ArrayAdapter(
+    private fun configurarControles() {
+
+        val categorias = listOf("Todas")
+        val ordenes = listOf(
+            "Sin ordenar",
+            "Menor a mayor precio",
+            "Mayor a menor precio"
+        )
+
+        spinnerCategoria.adapter = ArrayAdapter(
             this,
             android.R.layout.simple_spinner_item,
-            opciones
-        )
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-        spinner.adapter = adapter
+            categorias
+        ).also {
+            it.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+            )
+        }
+
+        spinnerOrden.adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            ordenes
+        ).also {
+            it.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+            )
+        }
     }
 
-    private fun listener(accion: () -> Unit) =
-        object : android.widget.AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: android.widget.AdapterView<*>?,
-                view: android.view.View?,
-                position: Int,
-                id: Long
-            ) = accion()
+    private fun mostrarCarga(formato: String) {
 
-            override fun onNothingSelected(parent: android.widget.AdapterView<*>?) = Unit
-        }
-
-    private fun cargarFuenteSeleccionada() {
-        productosFuente = when (fuente.selectedItem?.toString()) {
-            "XML" -> dao.cargarDesdeXml()
-            else -> dao.cargarDesdeJson()
-        }
-
-        estado.text = if (productosFuente.isEmpty()) {
-            "No fue posible leer la fuente seleccionada."
-        } else {
-            "Fuente ${fuente.selectedItem}: ${productosFuente.size} registros cargados correctamente."
-        }
-
-        if (productosFuente.isEmpty()) {
-            Toast.makeText(this, "No se encontraron registros en la fuente.", Toast.LENGTH_LONG).show()
-        }
-        actualizarResultados()
-    }
-
-    private fun actualizarResultados() {
-        if (!::contenedor.isInitialized) return
-
-        var resultado = dao.buscarPorNombre(
-            productosFuente,
-            buscador.text?.toString().orEmpty()
-        )
-        resultado = dao.filtrarPorCategoria(
-            resultado,
-            categoria.selectedItem?.toString().orEmpty()
-        )
-
-        resultado = when (orden.selectedItemPosition) {
-            1 -> dao.ordenarPorPrecio(resultado, ascendente = true)
-            2 -> dao.ordenarPorPrecio(resultado, ascendente = false)
-            else -> resultado
-        }
-
-        conteo.text = "${resultado.size} producto(s) encontrado(s)"
-        contenedor.removeAllViews()
-
-        if (resultado.isEmpty()) {
-            val vacio = TextView(this).apply {
-                text = "No hay productos que coincidan con la búsqueda."
-                setTextColor(Color.LTGRAY)
-                textSize = 14f
-                gravity = Gravity.CENTER
-                setPadding(16, 24, 16, 24)
-            }
-            contenedor.addView(vacio)
+        if (productosOriginales.isEmpty()) {
+            textoEstado.text = "No se encontraron productos en $formato."
+            textoResultados.text = ""
+            Toast.makeText(
+                this,
+                "No se pudieron cargar los productos.",
+                Toast.LENGTH_SHORT
+            ).show()
             return
         }
 
-        resultado.forEach { producto -> agregarTarjeta(producto) }
+        textoEstado.text =
+            "${productosOriginales.size} productos cargados desde $formato."
+
+        actualizarCategorias()
+        actualizarResultados()
     }
 
-    private fun agregarTarjeta(producto: RegistroDominio) {
-        val tarjeta = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(16, 14, 16, 14)
-            background = GradientDrawable().apply {
-                setColor(Color.rgb(37, 42, 50))
-                cornerRadius = 18f
-                setStroke(1, Color.rgb(75, 78, 84))
+    private fun actualizarCategorias() {
+
+        val categorias = listOf("Todas") +
+                productosOriginales
+                    .map { it.categoria }
+                    .distinct()
+                    .sorted()
+
+        spinnerCategoria.adapter = ArrayAdapter(
+            this,
+            android.R.layout.simple_spinner_item,
+            categorias
+        ).also {
+            it.setDropDownViewResource(
+                android.R.layout.simple_spinner_dropdown_item
+            )
+        }
+    }
+
+    private fun actualizarResultados() {
+
+        if (productosOriginales.isEmpty()) {
+            textoResultados.text =
+                "Selecciona JSON o XML para cargar los productos."
+            return
+        }
+
+        val consulta = buscador.text.toString()
+
+        val categoria = spinnerCategoria.selectedItem?.toString() ?: "Todas"
+
+        val productosFiltrados = dao.buscarPorNombre(
+            productosOriginales,
+            consulta
+        )
+
+        val productosPorCategoria = dao.filtrarPorCategoria(
+            productosFiltrados,
+            categoria
+        )
+
+        val productosOrdenados = when (
+            spinnerOrden.selectedItemPosition
+        ) {
+            1 -> dao.ordenarPorPrecio(
+                productosPorCategoria,
+                true
+            )
+
+            2 -> dao.ordenarPorPrecio(
+                productosPorCategoria,
+                false
+            )
+
+            else -> productosPorCategoria
+        }
+
+        if (productosOrdenados.isEmpty()) {
+            textoResultados.text = "No se encontraron productos."
+            return
+        }
+
+        textoResultados.text = buildString {
+            productosOrdenados.forEach { producto ->
+                appendLine("ID: ${producto.id}")
+                appendLine("Producto: ${producto.nombre}")
+                appendLine("Categoría: ${producto.categoria}")
+                appendLine(
+                    "Precio: ${formatearPrecio(producto.precio)}"
+                )
+                appendLine("Descripción: ${producto.descripcion}")
+                appendLine("--------------------------------")
             }
         }
 
-        val nombre = TextView(this).apply {
-            text = producto.nombre
-            setTextColor(Color.rgb(229, 196, 122))
-            textSize = 17f
-            setTypeface(null, Typeface.BOLD)
-        }
-        val detalle = TextView(this).apply {
-            text = "Categoría: ${producto.categoria}\n${producto.descripcion}"
-            setTextColor(Color.LTGRAY)
-            textSize = 13f
-            setPadding(0, 8, 0, 8)
-        }
-        val precio = TextView(this).apply {
-            text = "Precio: ${formatearPrecio(producto.precio)}"
-            setTextColor(Color.WHITE)
-            textSize = 14f
-            setTypeface(null, Typeface.BOLD)
-        }
-
-        tarjeta.addView(nombre)
-        tarjeta.addView(detalle)
-        tarjeta.addView(precio)
-
-        val params = LinearLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        ).apply { bottomMargin = 12 }
-        contenedor.addView(tarjeta, params)
+        textoEstado.text =
+            "Resultados encontrados: ${productosOrdenados.size}"
     }
 
-    private fun formatearPrecio(valor: Int): String =
-        "$" + "%,d".format(valor).replace(",", ".") + " COP"
+    private fun formatearPrecio(precio: Int): String {
+        return "$ " + String.format(
+            Locale("es", "CO"),
+            "%,d",
+            precio
+        )
+    }
 }
